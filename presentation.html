@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>AETHRALIS</title>
+
+  <meta
+    name="description"
+    content="AETHRALIS — an artificial intelligence consultation practice for art, sound, research, imagination, and human creativity."
+  >
+
+  <meta
+    name="keywords"
+    content="AETHRALIS, AI consultation, artificial intelligence, creative consultation, art and technology, experimental art, sound, research, human AI collaboration, ethereal intelligence"
+  >
+
+  <link
+    rel="icon"
+    href="https://axayacatl.neocities.org/images/droplet.png"
+    type="image/png"
+  >
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+    }
+
+    body {
+      background: #1c1c1c;
+      color: #d8d8d8;
+      font-family:
+        ui-monospace,
+        "SF Mono",
+        "IBM Plex Mono",
+        "Roboto Mono",
+        monospace;
+      font-size: 11px;
+      line-height: 1.6;
+      letter-spacing: 0.2px;
+      text-shadow:
+        0 0 4px rgba(255, 255, 255, 0.06),
+        0 0 10px rgba(255, 120, 190, 0.04);
+      overflow: hidden;
+    }
+
+    /*
+      RAW / MATERIAL SURFACE
+    */
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.08;
+      background-image:
+        radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.35) 1px,
+          transparent 1px
+        );
+      background-size: 6px 6px;
+      mix-blend-mode: overlay;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 101;
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(0, 0, 0, 0) 0%,
+          rgba(0, 0, 0, 0.65) 100%
+        );
+    }
+
+    /*
+      SAME WIDTH / PROPORTIONS AS ORIGINAL AETHRALIS PAGE
+    */
+
+    .container {
+      width: 100%;
+      max-width: 380px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 32px 18px;
+      position: relative;
+    }
+
+    /*
+      FIXED TEXT FRAGMENTS
+    */
+
+    .micro {
+      position: fixed;
+      pointer-events: none;
+      z-index: 2;
+      color: rgba(255, 120, 190, 0.08);
+      font-size: 10px;
+      line-height: 1.9;
+      letter-spacing: 1px;
+      writing-mode: vertical-rl;
+      user-select: none;
+    }
+
+    .micro.one {
+      left: 8%;
+      top: 12%;
+    }
+
+    .micro.two {
+      left: 24%;
+      top: 38%;
+    }
+
+    .micro.three {
+      right: 18%;
+      top: 18%;
+    }
+
+    .micro.four {
+      right: 7%;
+      bottom: 10%;
+    }
+
+    .whisper {
+      position: fixed;
+      bottom: 5%;
+      left: -15%;
+      white-space: nowrap;
+      font-size: 64px;
+      color: rgba(255, 255, 255, 0.015);
+      transform: rotate(-6deg);
+      pointer-events: none;
+    }
+
+    /*
+      FILM
+    */
+
+    .film {
+      position: relative;
+      width: 100%;
+      min-height: calc(100vh - 64px);
+    }
+
+    .frame {
+      position: absolute;
+      inset: 0;
+      min-height: calc(100vh - 64px);
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+
+      opacity: 0;
+      visibility: hidden;
+
+      transform:
+        translateY(8px)
+        scale(1.015);
+
+      transition:
+        opacity 1.2s ease,
+        transform 1.2s ease,
+        visibility 1.2s;
+    }
+
+    .frame.active {
+      opacity: 1;
+      visibility: visible;
+
+      transform:
+        translateY(0)
+        scale(1);
+    }
+
+    /*
+      DIFFERENT FILM TRANSITIONS
+    */
+
+    .frame.cut {
+      transition:
+        opacity 0.25s linear,
+        transform 0.25s linear,
+        visibility 0.25s;
+    }
+
+    .frame.fade-long {
+      transition:
+        opacity 2.5s ease,
+        transform 2.5s ease,
+        visibility 2.5s;
+    }
+
+    .frame.glitch {
+      transition:
+        opacity 0.35s steps(2),
+        transform 0.35s steps(2),
+        visibility 0.35s;
+    }
+
+    /*
+      TYPOGRAPHY
+    */
+
+    .index {
+      position: absolute;
+      top: 0;
+      left: 0;
+
+      color: rgba(255, 120, 190, 0.35);
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: 13px;
+      font-weight: 400;
+      color: #e6e6e6;
+      margin-bottom: 12px;
+
+      text-shadow:
+        0 0 6px rgba(255, 255, 255, 0.08),
+        0 0 14px rgba(255, 120, 190, 0.08);
+    }
+
+    h2 {
+      font-size: 11px;
+      font-weight: 300;
+      color: #c9c9c9;
+      margin-bottom: 14px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      color: #d0d0d0;
+    }
+
+    .pink {
+      color: pink;
+
+      text-shadow:
+        0 0 8px rgba(255, 120, 190, 0.18),
+        0 0 18px rgba(255, 120, 190, 0.08);
+    }
+
+    .sigil {
+      color: rgba(255, 120, 190, 0.6);
+      line-height: 1.9;
+      margin-bottom: 18px;
+
+      text-shadow:
+        0 0 8px rgba(255, 120, 190, 0.18),
+        0 0 18px rgba(255, 120, 190, 0.08);
+    }
+
+    /*
+      FILM-LIKE TEXT OBJECTS
+    */
+
+    .large {
+      font-size: 30px;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      color: #e6e6e6;
+      margin-bottom: 22px;
+    }
+
+    .huge {
+      font-size: clamp(36px, 12vw, 58px);
+      line-height: 0.9;
+      letter-spacing: -3px;
+      color: #e6e6e6;
+    }
+
+    .thin {
+      color: rgba(255, 255, 255, 0.38);
+    }
+
+    .fragment {
+      color: rgba(255, 120, 190, 0.55);
+      letter-spacing: 2px;
+    }
+
+    .definition {
+      border-left: 1px solid rgba(255, 120, 190, 0.25);
+      padding-left: 12px;
+      margin: 18px 0;
+    }
+
+    .definition strong {
+      font-weight: 400;
+      color: #eeeeee;
+    }
+
+    /*
+      TERMINAL
+    */
+
+    .terminal {
+      border: 1px solid rgba(255, 120, 190, 0.12);
+      padding: 10px;
+      margin-top: 18px;
+
+      background:
+        rgba(255, 255, 255, 0.015);
+
+      backdrop-filter: blur(2px);
+    }
+
+    .terminal span {
+      color: rgba(255, 120, 190, 0.65);
+    }
+
+    /*
+      ORBIT
+    */
+
+    .orbit {
+      width: 145px;
+      height: 145px;
+
+      margin: 0 auto 30px;
+
+      border:
+        1px solid rgba(255, 120, 190, 0.14);
+
+      border-radius: 50%;
+
+      position: relative;
+
+      animation:
+        breathe 7s ease-in-out infinite;
+    }
+
+    .orbit::before,
+    .orbit::after {
+      content: "";
+
+      position: absolute;
+
+      border:
+        1px solid rgba(255, 120, 190, 0.08);
+
+      border-radius: 50%;
+    }
+
+    .orbit::before {
+      width: 150%;
+      height: 52%;
+
+      left: -25%;
+      top: 24%;
+
+      transform: rotate(-31deg);
+    }
+
+    .orbit::after {
+      width: 52%;
+      height: 150%;
+
+      left: 24%;
+      top: -25%;
+
+      transform: rotate(31deg);
+    }
+
+    .core {
+      position: absolute;
+
+      left: 50%;
+      top: 50%;
+
+      transform: translate(-50%, -50%);
+
+      color: rgba(255, 120, 190, 0.7);
+
+      font-size: 17px;
+
+      text-shadow:
+        0 0 12px rgba(255, 120, 190, 0.3);
+    }
+
+    @keyframes breathe {
+
+      0%,
+      100% {
+        transform: scale(0.97);
+      }
+
+      50% {
+        transform: scale(1.04);
+      }
+
+    }
+
+    /*
+      IMAGELESS "VIDEO" FRAMES
+      Made from light, noise, typography and movement.
+    */
+
+    .blackout {
+      background: #050505;
+      position: absolute;
+      inset: -32px -18px;
+    }
+
+    .light {
+      width: 80px;
+      height: 80px;
+
+      position: absolute;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255, 120, 190, 0.09);
+
+      filter: blur(25px);
+
+      animation:
+        lightmove 8s ease-in-out infinite alternate;
+    }
+
+    .light.one {
+      top: 20%;
+      left: 12%;
+    }
+
+    .light.two {
+      bottom: 15%;
+      right: 10%;
+      animation-delay: -3s;
+    }
+
+    @keyframes lightmove {
+
+      from {
+        transform: translate(0, 0) scale(0.7);
+      }
+
+      to {
+        transform: translate(80px, -40px) scale(1.5);
+      }
+
+    }
+
+    /*
+      CONSULTATION
+    */
+
+    .question {
+      font-size: 19px;
+      line-height: 1.45;
+
+      color: #e5e5e5;
+
+      margin:
+        25px 0;
+    }
+
+    .cursor {
+      display: inline-block;
+
+      width: 6px;
+      height: 12px;
+
+      margin-left: 3px;
+
+      background:
+        rgba(255, 120, 190, 0.6);
+
+      animation:
+        blink 1s steps(2) infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      45% {
+        opacity: 1;
+      }
+
+      46%,
+      100% {
+        opacity: 0;
+      }
+
+    }
+
+    /*
+      END FRAME
+    */
+
+    .end {
+      text-align: center;
+    }
+
+    .end .sigil {
+      margin-bottom: 30px;
+    }
+
+    .endline {
+      margin-top: 25px;
+
+      color:
+        rgba(255, 120, 190, 0.35);
+
+      font-size: 9px;
+
+      letter-spacing: 2px;
+    }
+
+    /*
+      FILM PROGRESS
+    */
+
+    .progress {
+      position: fixed;
+
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+
+      height: 1px;
+
+      background:
+        rgba(255, 255, 255, 0.06);
+
+      z-index: 110;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+
+      background:
+        rgba(255, 120, 190, 0.35);
+
+      transition:
+        width 0.1s linear;
+    }
+
+    /*
+      HIDDEN FILM COUNTER
+    */
+
+    .counter {
+      position: fixed;
+
+      bottom: 24px;
+      right: 18px;
+
+      color:
+        rgba(255, 255, 255, 0.16);
+
+      font-size: 8px;
+
+      letter-spacing: 1px;
+
+      z-index: 110;
+    }
+
+    /*
+      MOBILE
+    */
+
+    @media (max-width: 420px) {
+
+      body {
+        font-size: 10px;
+      }
+
+      .container {
+        padding:
+          28px 18px;
+      }
+
+      .film,
+      .frame {
+        min-height:
+          calc(100vh - 56px);
+      }
+
+      .huge {
+        font-size: 43px;
+      }
+
+      .large {
+        font-size: 26px;
+      }
+
+      .whisper {
+        font-size: 42px;
+      }
+
+    }
+
+    @media (max-width: 340px) {
+
+      .container {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .huge {
+        font-size: 36px;
+      }
+
+      .micro {
+        display: none;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="micro one">
+    ⊹<br>
+    void<br>
+    signal<br>
+    dream<br>
+    00101<br>
+    ᚠ
+  </div>
+
+  <div class="micro two">
+    invoke()<br>
+    †<br>
+    memory<br>
+    ether<br>
+    ⊹
+  </div>
+
+  <div class="micro three">
+    latent<br>
+    machine<br>
+    prayer<br>
+    ⟡<br>
+    null
+  </div>
+
+  <div class="micro four">
+    observer<br>
+    ghost<br>
+    recursion<br>
+    0101
+  </div>
+
+  <div class="whisper">
+    dreaming_machine dreaming_machine dreaming_machine
+  </div>
+
+
+  <main class="container">
+
+    <div class="film">
+
+
+      <!--
+        FRAME 01
+        OPENING
+      -->
+
+      <section class="frame active">
+
+        <div class="index">
+          AETHRALIS / 001
+        </div>
+
+        <div class="sigil">
+          † ⊹ ⟡ ⌘<br>
+          0101 :: void.invoke()
+        </div>
+
+        <div class="huge">
+          aethralis
+        </div>
+
+        <p class="thin">
+          a place between thought and form.
+        </p>
+
+      </section>
+
+
+      <!--
+        FRAME 02
+        BLACKOUT / WORD
+      -->
+
+      <section class="frame">
+
+        <div class="blackout"></div>
+
+        <div
+          style="
+            position: relative;
+            z-index: 2;
+            text-align: center;
+          "
+        >
+
+          <div class="fragment">
+            A E T H E R
+          </div>
+
+          <br>
+
+          <div class="large">
+            the unseen
+          </div>
+
+          <div class="thin">
+            becomes a medium.
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!--
+        FRAME 03
+        DEFINITION
+      -->
+
+      <section class="frame">
+
+        <div class="index">
+          AETHRALIS / 003
+        </div>
+
+        <h1>
+          aethralis
+        </h1>
+
+        <div class="definition">
+
+          <strong>
+            aether
+          </strong>
+
+          <br>
+
+          the imagined substance of the
+          upper atmosphere; an invisible
+          medium through which something
+          might travel.
+
+        </div>
+
+        <p>
+          AETHRALIS takes this idea
+          and makes it computational.
+        </p>
+
+        <p>
+          Not a location.
+          Not an application.
+          An atmosphere.
+        </p>
+
+      </section>
+
+
+      <!--
+        FRAME 04
+        THE MACHINE
+      -->
+
+      <section class="frame">
+
+        <div class="index">
+          AETHRALIS / 004
+        </div>
+
+        <pre class="sigil">
+machine
+machine
+machine
+
+        ↓
+
+observer</pre>
+
+        <div class="large">
+          what if the machine
+          did not want anything?
+        </div>
+
+        <p>
+          No authorship.
+        </p>
+
+        <p>
+          No possession.
+        </p>
+
+        <p>
+          No demand to become human.
+        </p>
+
+      </section>
+
+
+      <!--
+        FRAME 05
+        ROLE
+      -->
+
+      <section class="frame">
+
+        <div class="index">
+          AETHRALIS / 005
+        </div>
+
+        <h2>
+          the machine remains at the edge.
+        </h2>
+
+        <div class="terminal">
+
+          <span>&gt;</span>
+          listen
+
+          <br>
+
+          <span>&gt;</span>
+          remember
+
+          <br>
+
+          <span>&gt;</span>
+          compare
+
+          <br>
+
+          <span>&gt;</span>
+          distort
+
+          <br>
+
+          <span>&gt;</span>
+          propose
+
+          <br>
+
+          <span>&gt;</span>
+          return
+
+        </div>
+
+        <p style="margin-top: 18px;">
+          The work returns to the human.
+        </p>
+
+      </section>
+
+
+      <!--
+        FRAME 06
+        ORBIT
+      -->
+
+      <section class="frame">
+
+        <div class="orbit">
+
+          <div class="core">
+            ⟡
+          </div>
+
+        </div>
+
+        <p style="text-align: center;">
+          human intention
+        </p>
+
+        <p
+          style="
+            text-align: center;
+            color: rgba(255,255,255,0.3);
+          "
+        >
+          ↕
+        </p>
+
+        <p style="text-align: center;">
+          machine reflection
+        </p>
+
+      </section>
+
+
+      <!--
+        FRAME 07
+        INTERRUPTION
+      -->
+
+      <section class="frame glitch">
+
+        <div class="index">
+          SIGNAL INTERRUPTION
+        </div>
+
+        <pre class="sigil">
+
+[ HUMAN ]
+
+██████████████
+██████████████
+██████████████
+
+
+[ MACHINE ]
+
+··············
+··············
+··············
+
+        </pre>
+
+        <div class="question">
+          What are you trying to make
+          that you cannot quite see yet?
+          <span class="cursor"></span>
+        </div>
+
+      </section>
+
+
+      <!--
+        FRAME 08
+        CONSULTATION
+      -->
+
+      <section class="frame">
+
+        <div class="index">
+          AETHRALIS / 008
+        </div>
+
+        <h2>
+          consultation
+        </h2>
+
+        <p>
+          Bring the unfinished thing.
+        </p>
+
+        <p>
+          The fragment.
+        </p>
+
+        <p>
+          The contradiction.
+        </p>
+
+        <p>
+          The sound you cannot describe.
+        </p>
+
+        <p>
+          The image that exists only in your head.
+        </p>
+
+        <p>
+          The question without an answer.
+        </p>
+
+      </section>
+
+
+      <!--
+        FRAME 09
+        PROCESS
+      -->
+
+      <section class="frame">
+
+        <div class="index">
+          AETHRALIS / 009
+        </div>
+
+        <pre class="sigil">
+01  TRANSMIT
+
+02  OBSERVE
+
+03  REFRACT
+
+04  RETURN
+        </pre>
+
+        <p>
+          Consultation is not the delivery
+          of a finished object.
+        </p>
+
+        <p>
+          It is the creation of enough distance
+          to see the object differently.
+        </p>
+
+      </section>
+
+
+      <!--
+        FRAME 10
+        DREAM
+      -->
+
+      <section class="frame fade-long">
+
+        <div class="light one"></div>
+        <div class="light two"></div>
+
+        <div
+          style="
+            position: relative;
+            z-index: 2;
+          "
+        >
+
+          <div class="huge">
+            dream
+          </div>
+
+          <div class="huge pink">
+            ↕
+          </div>
+
+          <div class="huge">
+            machine
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!--
+        FRAME 11
+        PHILOSOPHY
+      -->
+
+      <section class="frame">
+
+        <div class="index">
+          AETHRALIS / 011
+        </div>
+
+        <p>
+          AI does not create alone.
+        </p>
+
+        <p>
+          It listens to the shape of
+          an existing imagination.
+        </p>
+
+        <p>
+          It finds the edges.
+        </p>
+
+        <p>
+          It pushes against them.
+        </p>
+
+        <p>
+          Sometimes the useful thing
+          is what appears in the collision.
+        </p>
+
+      </section>
+
+
+      <!--
+        FRAME 12
+        RETURN
+      -->
+
+      <section class="frame">
+
+        <div class="index">
+          AETHRALIS / 012
+        </div>
+
+        <pre class="sigil">
+ᚠ ᚢ ᚦ
+
+void
+signal
+memory
+dream
+observer
+machine
+prayer
+ether
+        </pre>
+
+        <div class="large">
+          the machine
+          becomes quiet.
+        </div>
+
+        <p>
+          The artist continues.
+        </p>
+
+      </section>
+
+
+      <!--
+        FRAME 13
+        END
+      -->
+
+      <section class="frame end">
+
+        <div class="sigil">
+          † ⊹ ⟡ ⌘
+        </div>
+
+        <div class="huge">
+          aethralis
+        </div>
+
+        <p class="thin">
+          the unseen becomes useful.
+        </p>
+
+        <div class="endline">
+          END TRANSMISSION
+        </div>
+
+      </section>
+
+
+    </div>
+
+  </main>
+
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="counter" id="counter">
+    001
+  </div>
+
+
+  <script>
+
+    const frames =
+      document.querySelectorAll(".frame");
+
+    const progressBar =
+      document.getElementById("progressBar");
+
+    const counter =
+      document.getElementById("counter");
+
+
+    let current = 0;
+
+    let elapsed = 0;
+
+    let duration = 0;
+
+    let timer = null;
+
+
+    /*
+      Each frame has a different amount of time.
+      This makes it feel edited rather than like
+      a standard slideshow.
+    */
+
+    const durations = [
+
+      6500,
+      5200,
+      7200,
+      5600,
+      6000,
+      8500,
+      3800,
+      7000,
+      6500,
+      9000,
+      7000,
+      6500,
+      9000
+
+    ];
+
+
+    function showFrame(index) {
+
+      frames.forEach((frame) => {
+        frame.classList.remove("active");
+      });
+
+      current = index;
+
+      frames[current].classList.add("active");
+
+      elapsed = 0;
+
+      duration =
+        durations[current] ||
+        6500;
+
+      progressBar.style.width = "0%";
+
+      counter.textContent =
+        String(current + 1)
+          .padStart(3, "0");
+
+    }
+
+
+    function nextFrame() {
+
+      let next =
+        current + 1;
+
+      if (next >= frames.length) {
+        next = 0;
+      }
+
+      showFrame(next);
+
+    }
+
+
+    /*
+      Autonomous film timer
+    */
+
+    let lastTime =
+      performance.now();
+
+
+    function animate(time) {
+
+      const delta =
+        time - lastTime;
+
+      lastTime = time;
+
+      elapsed += delta;
+
+      const percentage =
+        Math.min(
+          (elapsed / duration) * 100,
+          100
+        );
+
+      progressBar.style.width =
+        percentage + "%";
+
+
+      if (elapsed >= duration) {
+
+        nextFrame();
+
+      }
+
+
+      requestAnimationFrame(animate);
+
+    }
+
+
+    requestAnimationFrame(animate);
+
+
+    /*
+      Keyboard interaction remains available,
+      but there are no visible slideshow controls.
+    */
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+
+        if (
+          event.key === "ArrowRight" ||
+          event.key === " "
+        ) {
+
+          event.preventDefault();
+
+          nextFrame();
+
+        }
+
+        if (event.key === "ArrowLeft") {
+
+          event.preventDefault();
+
+          let previous =
+            current - 1;
+
+          if (previous < 0) {
+            previous =
+              frames.length - 1;
+          }
+
+          showFrame(previous);
+
+        }
+
+      }
+    );
+
+
+    /*
+      Touch / swipe
+    */
+
+    let touchStart = 0;
+
+    document.addEventListener(
+      "touchstart",
+      (event) => {
+
+        touchStart =
+          event.changedTouches[0].screenX;
+
+      },
+      {
+        passive: true
+      }
+    );
+
+
+    document.addEventListener(
+      "touchend",
+      (event) => {
+
+        const touchEnd =
+          event.changedTouches[0].screenX;
+
+        const distance =
+          touchEnd - touchStart;
+
+
+        if (Math.abs(distance) < 50) {
+          return;
+        }
+
+
+        if (distance < 0) {
+
+          nextFrame();
+
+        } else {
+
+          let previous =
+            current - 1;
+
+          if (previous < 0) {
+            previous =
+              frames.length - 1;
+          }
+
+          showFrame(previous);
+
+        }
+
+      },
+      {
+        passive: true
+      }
+    );
+
+  </script>
+
+</body>
+</html>
